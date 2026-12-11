@@ -10,3 +10,9 @@ wheels/
 .venv
 
 /data
+
+# Local planning and research output
+/docs/superpowers/
+/reports/
+/research_notes/
+/.superpowers/
