@@ -1,0 +1,9 @@
+[project]
+name = "horag"
+version = "0.1.0"
+description = "HandOn RAG"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pymupdf>=2.2",
+]
