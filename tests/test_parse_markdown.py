@@ -44,3 +44,24 @@ def test_bom_and_crlf(tmp_path):
     p = tmp_path / "w.md"
     p.write_bytes(b"\xef\xbb\xbf# A\r\nbody\r\n")
     assert [(x.heading, x.text) for x in parse_markdown(p, SRC, tmp_path)] == [("A", "body")]
+
+
+def test_closing_hashes_removed(tmp_path):
+    assert parse_markdown(md(tmp_path, "## A ##\nbody"), SRC, tmp_path)[0].heading == "A"
+
+
+def test_hash_ending_a_word_is_kept(tmp_path):
+    assert parse_markdown(md(tmp_path, "# C#\nbody"), SRC, tmp_path)[0].heading == "C#"
+
+
+def test_tilde_fence(tmp_path):
+    assert len(parse_markdown(md(tmp_path, "# A\n~~~\n# not a heading\n~~~"), SRC, tmp_path)) == 1
+
+
+def test_indented_fence(tmp_path):
+    assert len(parse_markdown(md(tmp_path, "# A\n  ```\n# not a heading\n  ```"), SRC, tmp_path)) == 1
+
+
+def test_fence_closes_only_with_its_own_marker(tmp_path):
+    s = parse_markdown(md(tmp_path, "# A\n````\n```\n# not a heading\n````\n# B\nb"), SRC, tmp_path)
+    assert [x.heading for x in s] == ["A", "B"] and "# not a heading" in s[0].text
